@@ -1,0 +1,20 @@
+<Application
+  x:Class="WZSkanowanie.Aplikacja"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  RequestedThemeVariant="Default">
+  <Application.Styles>
+        <Fluent2Theme />
+
+  </Application.Styles>
+  <Application.Resources>
+    <!-- Główny kolor akcentu (niebieski) -->
+    <Color x:Key="SystemAccentColor">#0055A0</Color>
+    <Color x:Key="SystemAccentColorLight1">#196EC0</Color>
+    <Color x:Key="SystemAccentColorLight2">#3B88D4</Color>
+    <Color x:Key="SystemAccentColorLight3">#66A5E3</Color>
+    <Color x:Key="SystemAccentColorDark1">#004480</Color>
+    <Color x:Key="SystemAccentColorDark2">#003360</Color>
+    <Color x:Key="SystemAccentColorDark3">#002240</Color>
+  </Application.Resources>
+</Application>
