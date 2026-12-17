@@ -1,66 +1,94 @@
 #pragma warning disable IDE0130
-#pragma warning disable CA2211
 
 namespace WZSkanowanie;
 
 //  NARZEDZIA DO PRZENOSZENIA ZAMÓWIEŃ Z B2B DO NEXO
 //  (C)2026, CODEDEPLOY GRZEGORZ BYSZEWSKI
 
-using System.Data;
 using Microsoft.Data.SqlClient;
+using Dapper;
 
-//  KLASA ODPOWIEDZIALNA ZA POŁĄCZENIE Z BAZĄ DANYCH
+//  KLASA ODPOWIEDZIALNA ZA CZYTANIE DANYCH Z BAZY MSSQL
 
 public class Baza
 {
 
-  //  ZAPYTANIE DO BAZY MS SQL ZE ZWROTEM DATATABLE
+  //  USTAWIANIE CONNECTION STRING DO BAZY
 
-  public static DataTable Zapytanie(string Sql)
+  private static string BudujConnectionString()
   {
 
-    //  TWORZYMY CIĄG DO POŁĄCZENIA DO BAZY
-
-    SqlConnectionStringBuilder BudujPolaczenie = new()
+    SqlConnectionStringBuilder Budowniczy = new()
     {
       DataSource = Konfiguracja.Dane.NexoSerwer,
       InitialCatalog = Konfiguracja.Dane.NexoBaza,
       UserID = Konfiguracja.Dane.NexoLogin,
       Password = Konfiguracja.Dane.NexoHaslo,
+      Pooling = true,
+      MinPoolSize = 30,
+      MaxPoolSize = 300,
+      Encrypt = false,
       TrustServerCertificate = true,
-      Encrypt = false
+      PacketSize = 32767,
+      ConnectTimeout = 15
     };
 
-    SqlConnection Polaczenie = new();
+    //  ZWROTT SPARAMETRYZOWANEGO CONNECTION STRIN
 
-    //  PRÓBA BUDOWANIA POŁĄCZENIA
+    return Budowniczy.ConnectionString;
+
+  }
+
+  //  ZMIENNA DO PRZECHOWYWANIA DANYCH DO POŁĄCZENIA
+
+  private static readonly string CiagPolaczenia = BudujConnectionString();
+
+  //  BAZA ZAPYTANIE ZE ZWROTEM DO WSKAZANEGO TYPU
+
+  public static async Task<List<Typ>> Zapytanie<Typ>(string Sql)
+  {
 
     try
     {
 
-      Polaczenie = new(BudujPolaczenie.ConnectionString);
+      SqlConnection Polaczenie = new(CiagPolaczenia);
+      IEnumerable<Typ> Wynik = await Polaczenie.QueryAsync<Typ>(Sql);
+      return [.. Wynik];
 
     }
-    catch
+    catch (Exception Wyjatek)
     {
 
-      Console.WriteLine("BŁĄD DANYCH DO POŁĄCZENIA Z BAZĄ");
+      Console.WriteLine("Błąd: " + Wyjatek.Message);
+      return [];
 
     }
 
-    //  NAWIĄZANIE POŁĄCZENIA Z WYKONANIEM POLECENIA
+  }
 
+  //  BAZA ZAPYTANIE ZE ZWROTEM DO OBJEKT
 
-    Polaczenie.Open();
-    SqlCommand Polecenie = new(Sql, Polaczenie);
+  public static async Task Dzialanie(string Sql)
+  {
 
+    try
+    {
 
-    SqlDataAdapter Adapter = new(Polecenie);
-    DataTable Odpowiedz = new();
-    Adapter.Fill(Odpowiedz);
+      SqlConnection Polaczenie = new(CiagPolaczenia);
+      var Wynik = await Polaczenie.ExecuteAsync(Sql, commandTimeout: 30);
+      await Task.CompletedTask;
 
-    return Odpowiedz;
+    }
+    catch (Exception Wyjatek)
+    {
+
+      Console.WriteLine("Błąd: " + Wyjatek.Message);
+      await Task.CompletedTask;
+
+    }
 
   }
 
 }
+
+#pragma warning restore IDE0130

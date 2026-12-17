@@ -8,7 +8,7 @@ namespace WZSkanowanie;
 public partial class Komunikat : Window
 {
 
-  public static string TrescDoWyswietlenia = "";
+  public readonly static string TrescDoWyswietlenia = "";
   
   public Komunikat()
   {

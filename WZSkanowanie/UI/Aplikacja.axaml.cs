@@ -1,5 +1,3 @@
-#pragma warning disable IDE0130
-
 namespace WZSkanowanie;
 
 //  NEXO SKANOWANIE WZ (WINDOWS GUI)
@@ -40,5 +38,3 @@ public partial class Aplikacja : Application
   }
 
 }
-
-#pragma warning restore IDE0130

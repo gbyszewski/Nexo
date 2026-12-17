@@ -23,7 +23,8 @@ public class Program
     //  URUCHAMIAMY APLIKACJĘ OKIENKOWĄ AVALONIAUI
 
     await Task.Run(() =>
-      AppBuilder.Configure<Aplikacja>().UsePlatformDetect().LogToTrace().StartWithClassicDesktopLifetime([]));
+      AppBuilder.Configure<Aplikacja>()
+        .UsePlatformDetect().LogToTrace().StartWithClassicDesktopLifetime([]));
 
     //  ZAKOŃCZENIE FUNKCJI GŁÓWNEJ
 

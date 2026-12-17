@@ -5,10 +5,10 @@
   Title="INFORMACJA"
   Width="250"
   Height="130"
+  CanMinimize="False"
   CanResize="False"
   Icon="/Assets/Ikona.ico"
   Topmost="True"
-  CanMinimize="False"
   WindowStartupLocation="CenterOwner">
   <StackPanel Margin="20" Spacing="16">
     <TextBlock

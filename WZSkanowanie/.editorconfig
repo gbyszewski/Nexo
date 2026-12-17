@@ -1,0 +1,4 @@
+root = true
+
+[**/*.axaml]
+dotnet_diagnostic.MC3101.severity = none

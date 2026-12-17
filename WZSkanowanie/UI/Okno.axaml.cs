@@ -1,6 +1,6 @@
-#pragma warning disable IDE0130
-
 namespace WZSkanowanie;
+
+using System.Collections.ObjectModel;
 
 //  NEXO SKANOWANIE WZ (WINDOWS GUI)
 //  (C)2026/27 CODEDEPLOY GRZEGORZ BYSZEWSKI
@@ -28,8 +28,15 @@ public partial class Okno : Window
     if (!string.IsNullOrEmpty(Komunikat.TrescDoWyswietlenia))
       new Komunikat(Komunikat.TrescDoWyswietlenia).Show();
 
+    Loaded += async (_, _) =>
+    {
+      ListaOperatorow.ItemsSource = await WZTki.WczytajListeOperatorow();
+      ListaOperatorow.SelectedIndex = 0;
+      ListaDokumentow.ItemsSource = await WZTki.WczytajListeWZ();
+      ListaMagazynow.ItemsSource = await WZTki.WczytajListeMagazynow();
+      Progres.IsVisible = false;
+    };
+
   }
 
 }
-
-#pragma warning restore IDE0130

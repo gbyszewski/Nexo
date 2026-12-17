@@ -82,7 +82,7 @@ public class Konfiguracja
     if (!File.Exists(Sciezka))
     {
 
-      Console.WriteLine("○ Brak pliku z indeksem strony, generuję pusty!");
+      Console.WriteLine("Brak pliku z komnfiguracją, generuję pusty!");
       await UtworzPlikKonfiguracji();
       Environment.Exit(0);
 
@@ -91,8 +91,8 @@ public class Konfiguracja
     {
 
       KonfiguracjaXml.ReadXml(Sciezka);
-      Console.WriteLine("○ Wczytałem konfiguracje");
-      Komunikat.TrescDoWyswietlenia = "Wczytałem konfiguracje";
+      Console.WriteLine("Wczytałem konfiguracje poprawnie.");
+      // Komunikat.TrescDoWyswietlenia = "Wczytałem konfiguracje";
 
     }
 
