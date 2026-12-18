@@ -1,11 +1,11 @@
 <Application
   x:Class="WZSkanowanie.Aplikacja"
   xmlns="https://github.com/avaloniaui"
-  xmlns:semi="https://irihi.tech/semi"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:semi="https://irihi.tech/semi"
   RequestedThemeVariant="Light">
   <Application.Styles>
-<semi:SemiTheme Locale="pl-PL" />
+    <semi:SemiTheme Locale="pl-PL" />
   </Application.Styles>
   <Application.Resources>
     <Color x:Key="SystemAccentColor">#0055A0</Color>
@@ -14,6 +14,6 @@
     <Color x:Key="SystemAccentColorLight3">#66A5E3</Color>
     <Color x:Key="SystemAccentColorDark1">#004480</Color>
     <Color x:Key="SystemAccentColorDark2">#003360</Color>
-    <Color x:Key="SystemAccentColorDark3">#002240</Color> -->
+    <Color x:Key="SystemAccentColorDark3">#002240</Color>-->
   </Application.Resources>
 </Application>

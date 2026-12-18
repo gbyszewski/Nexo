@@ -1,0 +1,39 @@
+<Window
+  x:Class="WZSkanowanie.Komunikat"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="INFORMACJA"
+  Width="250"
+  Height="130"
+  CanMinimize="False"
+  CanResize="False"
+  Icon="/Assets/Ikona.ico"
+  Topmost="True"
+  WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="20" Spacing="16">
+    <TextBlock
+      x:Name="TrescKomunikatu"
+      FontWeight="Bold"
+      TextAlignment="Center"
+      TextWrapping="Wrap" />
+    <Button Foreground="White" Width="120"
+      HorizontalAlignment="Center"
+      Click="OnOkClick"
+      Content="ZAMKNIJ"
+      FontWeight="Bold">
+      <Button.Background>
+        <SolidColorBrush Color="{DynamicResource SystemAccentColor}" />
+      </Button.Background>
+      <Button.Styles>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+          <Setter Property="Background" Value="#0069C4" />
+          <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="Button:pressed /template/ ContentPresenter">
+          <Setter Property="Background" Value="#003B70" />
+          <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+      </Button.Styles>
+    </Button>
+  </StackPanel>
+</Window>

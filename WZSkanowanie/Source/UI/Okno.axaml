@@ -6,10 +6,9 @@
   Width="1280"
   Height="720"
   MinWidth="1280"
-  FontSize="14"
+  FontSize="12"
   Icon="/Assets/Ikona.ico"
-  WindowStartupLocation="CenterScreen"
-  >
+  WindowStartupLocation="CenterScreen">
   <Panel>
 
     <Grid RowDefinitions="Auto,*,Auto">
@@ -46,7 +45,11 @@
                 DockPanel.Dock="Right"
                 Orientation="Horizontal"
                 Spacing="6">
-                <TextBox Width="300" TabIndex="1" Background="White" BorderBrush="#DDD" />
+                <TextBox
+                  Width="300"
+                  Background="White"
+                  BorderBrush="#DDD"
+                  TabIndex="1" />
                 <Button Foreground="White">
                   FILTRUJ
                   <Button.Background>
@@ -65,6 +68,32 @@
                 </Button>
               </StackPanel>
 
+              <!--  POLE Z LICZBĄ DNI  -->
+
+              <StackPanel
+                Margin="4,0,8,0"
+                VerticalAlignment="Center"
+                DockPanel.Dock="Right"
+                Orientation="Horizontal">
+                <TextBlock
+                  Margin="4,0,8,0"
+                  VerticalAlignment="Center"
+                  FontSize="12"
+                  FontWeight="Bold">
+                  Dokumenty z:
+                </TextBlock>
+                <NumericUpDown
+                  Margin="0"
+                  Background="White"
+                  Value="3">
+                  <NumericUpDown.Styles>
+                    <Style Selector="NumericUpDown TextBox">
+                      <Setter Property="Background" Value="White" />
+                    </Style>
+                  </NumericUpDown.Styles>
+                </NumericUpDown>
+              </StackPanel>
+
             </DockPanel>
           </Border>
 
@@ -80,6 +109,7 @@
               DockPanel.Dock="Left">
               <StackPanel
                 Margin="4,0,8,0"
+                VerticalAlignment="Center"
                 Orientation="Horizontal"
                 Spacing="6">
                 <CheckBox Content="WZ" IsChecked="True" />
@@ -102,10 +132,15 @@
                   FontWeight="Bold"
                   Text="Status:" />
                 <ComboBox
-                  x:Name="ss"
-                  Width="120"
+                  x:Name="SelectStatus"
+                  Width="160"
+                  Background="White"
                   MaxDropDownHeight="300"
-                  SelectedIndex="0" />
+                  SelectedIndex="0">
+                  <ComboBoxItem Content="Nieskompletowany" />
+                  <ComboBoxItem Content="Skompletowany" />
+                  <ComboBoxItem Content="W realizacji" />
+                </ComboBox>
               </StackPanel>
             </Border>
 
@@ -123,9 +158,11 @@
                   VerticalAlignment="Center"
                   FontWeight="Bold"
                   Text="Operator:" />
-                <ComboBox Background="White" BorderBrush="#DDD"
+                <ComboBox
                   x:Name="ListaOperatorow"
                   Width="120"
+                  Background="White"
+                  BorderBrush="#DDD"
                   DisplayMemberBinding="{ReflectionBinding Nazwa}"
                   MaxDropDownHeight="300"
                   SelectedIndex="0" />
@@ -149,6 +186,7 @@
                 <ComboBox
                   x:Name="ListaMagazynow"
                   Width="80"
+                  Background="White"
                   DisplayMemberBinding="{ReflectionBinding Symbol}"
                   SelectedIndex="0" />
               </StackPanel>
@@ -160,77 +198,112 @@
 
       </Border>
 
-      <!--  LISTA DOKUMENTÓW  -->
+      <!--  TABELA Z DOKUMENTAMI WZ  -->
 
-      <Border
+      <TableView
+        x:Name="ListaDokumentow"
         Grid.Row="1"
+        Margin="0"
         Padding="0"
-        Background="#EEE"
-        BorderBrush="#DDD"
-        BorderThickness="0,0,0,0">
+        Background="#FFF"
+        FontSize="12">
+        <TableView.Styles>
+          <Style Selector="TableView TableViewColumnHeadersPresenter">
+            <!-- <Setter Property="Background" Value="{StaticResource SystemAccentColor}" /> -->
+            <Setter Property="Background" Value="#EEE" />
+          </Style>
+          <Style Selector="TableView TableViewColumnHeader Thumb">
+            <Setter Property="Width" Value="4" />
+            <!-- <Setter Property="MinWidth" Value="2" /> -->
+            <Setter Property="MaxWidth" Value="4" />
+            <Setter Property="BorderBrush" Value="#EEE" />
+            <Setter Property="Background" Value="#EEE" />
+            <!-- <Setter Property="Padding" Value="0" />
+              <Setter Property="Background" Value="{StaticResource SystemAccentColor}" />-->
+          </Style>
+          <Style Selector="TableView TableViewColumnHeader">
+            <Setter Property="Height" Value="24" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="#EEE" />
+            <Setter Property="BorderBrush" Value="#DDD" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
 
-        <!--  TABELA Z DOKUMENTAMI  -->
+            <!-- <Setter Property="Margin" Value="0" /> -->
+          </Style>
+          <Style Selector="TableView TableViewCell TextBlock">
+            <Setter Property="Padding" Value="3,0,3,0" />
+            <Setter Property="Margin" Value="0,0,3,0" />
+          </Style>
+          <Style Selector="TableView TableViewCell">
+            <Setter Property="Height" Value="32" />
 
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="#DDD" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+          </Style>
+          <Style Selector="TableViewCell">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+          </Style>
+          <!--
+            <Style Selector="TableView TableViewColumnHeader">
+              <Setter Property="Height" Value="24" />
+              <Setter Property="Padding" Value="0" />
+              <Setter Property="FontSize" Value="12" />
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+              <Style Selector="TableView TableViewCell">
+                <Setter Property="BorderBrush" Value="#D0D0D0" />
+                <Setter Property="BorderThickness" Value="1,0,0,0" />
+              </Style>-->
+        </TableView.Styles>
+        <TableView.Columns>
+          <TableViewColumn
+            Width="*"
+            Binding="{ReflectionBinding NumerWewnetrzny_PelnaSygnatura}"
+            Header="Numer" />
+          <TableViewColumn
+            Width="*"
+            Binding="{ReflectionBinding DataWprowadzenia}"
+            Header="Data" />
+          <TableViewColumn
+            Width="*"
+            Binding="{ReflectionBinding NazwaSkrocona}"
+            Header="Firma" />
+          <TableViewColumn
+            Width="*"
+            Binding="{ReflectionBinding Wartosc_BruttoPoRabacie}"
+            Header="Brutto" />
+          <TableViewColumn
+            Width="*"
+            Binding="{ReflectionBinding Status}"
+            Header="Status" />
+        </TableView.Columns>
+      </TableView>
 
-        <TableView
-          x:Name="ListaDokumentow"
-          Grid.Row="1" Padding="2,0"
-          Margin="0"
-          FontSize="13" >
-<TableView.Styles>
-    <Style Selector="TableViewCell">
-      <Setter Property="Height" Value="32" />
-      <Setter Property="Padding" Value="2,0" />
-      <Setter Property="FontSize" Value="13" />
-       <Setter Property="VerticalAlignment" Value="Center" />
-       <Setter Property="VerticalContentAlignment" Value="Center" />
-    </Style>
-
-    <Style Selector="TableView TableViewColumnHeader">
-      <Setter Property="Height" Value="24" />
-      <Setter Property="Padding" Value="2,0" />
-      <Setter Property="FontSize" Value="13" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="VerticalContentAlignment" Value="Center" />
-
-    </Style>
-  </TableView.Styles>
-          <TableView.Columns>
-            <TableViewColumn 
-              
-              Width="*"
-              Binding="{ReflectionBinding NumerWewnetrzny_PelnaSygnatura}"
-              Header="Numer" />
-            <TableViewColumn 
-              Width="*"
-              Binding="{ReflectionBinding DataWprowadzenia}"
-              Header="Data" />
-            <TableViewColumn 
-              Width="*"
-              Binding="{ReflectionBinding NazwaSkrocona}"
-              Header="Firma" />
-            <TableViewColumn 
-              Width="*"
-              Binding="{ReflectionBinding Wartosc_BruttoPoRabacie}"
-              Header="Brutto" />
-          </TableView.Columns>
-        </TableView>
-      </Border>
-
-      <!--  PASEK STATUSU  -->
+      <!--  PASEK DOLNY Z PRZYCISKAMI  -->
 
       <Border
         Grid.Row="2"
         Padding="6"
         Background="#EEE"
         BorderBrush="#DDD"
-        BorderThickness="0,0,0,0">
+        BorderThickness="0,1,0,1">
         <StackPanel
+          HorizontalAlignment="Right"
           VerticalAlignment="Center"
           DockPanel.Dock="Right"
           Orientation="Horizontal"
           Spacing="6">
-          <Button Foreground="White">
+          <Button Foreground="White" IsEnabled="False" x:Name="Kompletuj">
             KOMPLETUJ
             <Button.Background>
               <SolidColorBrush Color="{DynamicResource SystemAccentColor}" />
@@ -256,7 +329,7 @@
     <Border
       x:Name="Progres"
       Grid.Row="2"
-      Background="#80FFFFFF"
+      Background="#20FFFFFF"
       IsHitTestVisible="True"
       IsVisible="True">
       <StackPanel

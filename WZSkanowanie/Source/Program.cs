@@ -23,8 +23,11 @@ public class Program
     //  URUCHAMIAMY APLIKACJĘ OKIENKOWĄ AVALONIAUI
 
     await Task.Run(() =>
-      AppBuilder.Configure<Aplikacja>()
-        .UsePlatformDetect().LogToTrace().StartWithClassicDesktopLifetime([]));
+      AppBuilder
+        .Configure<Aplikacja>()
+        .UsePlatformDetect().With(new SkiaOptions { MaxGpuResourceSizeBytes = 256 * 1024 * 1024 })
+        .LogToTrace()
+        .StartWithClassicDesktopLifetime([]));
 
     //  ZAKOŃCZENIE FUNKCJI GŁÓWNEJ
 
